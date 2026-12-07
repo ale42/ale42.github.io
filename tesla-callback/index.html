@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Home View</title>
+<p id="message">Return to the dashboard.</p>
+<script>
+  // Tesla accepts only an https redirect address. This page sends the approval code to the dashboard.
+  // The dashboard runs on the device of the user, at one of these two addresses.
+  var TARGETS = { dev: 'http://localhost:5173/', app: 'http://localhost/' };
+  var params = new URLSearchParams(window.location.search);
+  // The state has the form "random-value.target".
+  var key = (params.get('state') || '').split('.').pop();
+  if (Object.prototype.hasOwnProperty.call(TARGETS, key) && params.get('code')) {
+    window.location.replace(TARGETS[key] + window.location.search);
+  } else {
+    document.getElementById('message').textContent = 'This address is not valid.';
+  }
+</script>
